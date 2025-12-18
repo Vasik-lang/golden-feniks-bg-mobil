@@ -1,0 +1,11 @@
+services:
+  frontend:
+    image: golden_fenix_frontend:latest
+    container_name: gf_ui
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - ${FRONTEND_PORT:-3000}:3000
+    restart: always
+    command: ["sh", "-c", "npm run start"]

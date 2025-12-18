@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ededed;
+  }
+}
+
+@variant max-small-mobile {
+  @media (max-width: 1171px) {
+    @slot;
+  }
+}
+
+.roboto {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+p {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+input {
+  font-family: var(--font-roboto), sans-serif;
+}
+
+html {
+  background-color: var(--background);
+}
+
+body {
+  background-image: url('/bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: var(--foreground);
+  color: var(--foreground);
+  font-family: var(--font-unbounded);
+}
+
+@media screen and (max-width: 767px) {
+  body {
+    background-image: url('/bg-phone.jpg');
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  body {
+    background-image: url('/bg-tablet.jpg');
+  }
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(234, 208, 149, 0.4);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(234, 208, 149, 0.7);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(234, 208, 149, 0.4) transparent;
+}
+bg-mobile {
+
+}

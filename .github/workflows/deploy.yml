@@ -1,0 +1,45 @@
+name: Deploy to Server
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.AUTO_DEPLOY_KEY }}
+
+      - name: Deploy to Server
+        run: |
+          ssh -o StrictHostKeyChecking=no root@176.114.64.199 '
+            cd /root/golden_fenix && \
+            git pull origin main && \
+            docker compose up -d --build && \
+            sleep 5 && \
+            docker compose logs --tail=100
+          '
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.AUTO_DEPLOY_KEY }}
+
+      - name: Notify success
+        if: success()
+        run: |
+          echo "Deploy successful!" 
+
+      - name: Notify failure
+        if: failure()
+        run: |
+          echo "Deploy failed!" 
+
